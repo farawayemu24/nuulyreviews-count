@@ -53,8 +53,80 @@ body {
 </div>
 
 <script>
-document.getElementById("count").textContent = "9,999";
-document.getElementById("updated").textContent = "Base version loaded ✔";
+
+const TARGET = 10000;
+
+let lastValue = 0;
+
+// safe DOM helper
+function set(id, value){
+    const el = document.getElementById(id);
+    if(el) el.textContent = value;
+}
+
+// fetch Reddit safely (no proxy, minimal risk)
+async function fetchSubs(){
+
+    try{
+        const res = await fetch(
+            "https://www.reddit.com/r/NuulyReviews/about.json?raw_json=1",
+            { cache: "no-store" }
+        );
+
+        const text = await res.text();
+
+        const json = JSON.parse(text);
+
+        return json?.data?.subscribers ?? null;
+
+    } catch (e){
+        console.log("fetch failed", e);
+        return null;
+    }
+}
+
+// smooth animation
+function animate(from, to){
+
+    const start = performance.now();
+
+    function step(t){
+        const p = Math.min((t - start) / 900, 1);
+        const val = Math.floor(from + (to - from) * p);
+        set("count", val.toLocaleString());
+        if(p < 1) requestAnimationFrame(step);
+    }
+
+    requestAnimationFrame(step);
+}
+
+// update loop
+async function update(){
+
+    const subs = await fetchSubs();
+
+    // always keep UI alive
+    if(subs === null){
+        set("count", "—");
+        set("updated", "Waiting for Reddit...");
+        return;
+    }
+
+    if(lastValue === 0){
+        lastValue = subs;
+        set("count", subs.toLocaleString());
+    }
+    else if(lastValue !== subs){
+        animate(lastValue, subs);
+        lastValue = subs;
+    }
+
+    set("updated", "Updated: " + new Date().toLocaleTimeString());
+}
+
+update();
+setInterval(update, 30000);
+
 </script>
 
 </body>
