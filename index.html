@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>NuulyReviews Counter</title>
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: -apple-system, Arial, sans-serif;
+    background: linear-gradient(135deg, #ffd6ea, #ffb3da);
+}
+
+.card {
+    width: 720px;
+    padding: 50px;
+    text-align: center;
+    background: rgba(255,255,255,0.92);
+    border-radius: 28px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+}
+
+.title {
+    font-size: 44px;
+    font-weight: 700;
+    color: #d63384;
+}
+
+.count {
+    font-size: 110px;
+    font-weight: 800;
+    color: #d63384;
+}
+
+.updated {
+    margin-top: 20px;
+    color: #666;
+    font-size: 18px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+    <div class="title">NuulyReviews Members</div>
+    <div class="count" id="count">Loading...</div>
+    <div class="updated" id="updated">Initializing...</div>
+</div>
+
+<script>
+document.getElementById("count").textContent = "9,999";
+document.getElementById("updated").textContent = "Base version loaded ✔";
+</script>
+
+</body>
+</html>
